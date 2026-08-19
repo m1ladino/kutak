@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>KUTAK bistro &amp; bar — Zrenjanin</title>
+<meta name="description" content="KUTAK bistro & bar u Zrenjaninu. Doručak od 8, večera do kasno, akustične večeri vikendom. Meni, cene, rezervacije i radno vreme." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{margin:0;padding:0;overflow-x:hidden;background:#F2EAE0}
+  body{font-family:Inter,system-ui,sans-serif;color:#2F362A;-webkit-font-smoothing:antialiased}
+  a{color:#47503D;text-decoration:none}
+  a:hover{color:#B3885D}
+  button{font-family:inherit}
+  input,textarea,select{font-family:inherit}
+  html{scroll-behavior:smooth}
+  [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+  [data-reveal].in,[data-reveal][data-shown="1"]{opacity:1;transform:none}
+  @keyframes eyebrowGlow{0%,100%{opacity:1;text-shadow:0 0 14px rgba(179,136,93,.6),0 0 3px rgba(179,136,93,.5)}}
+  @keyframes eyebrowGlowDark{0%,100%{opacity:1;text-shadow:0 0 16px rgba(201,163,121,.65),0 0 4px rgba(201,163,121,.55)}}
+  @keyframes galerijaVrti{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+  @keyframes kutakZoom{from{transform:scale(1.05)}to{transform:scale(1)}}
+  @keyframes posaoUp{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes posaoFade{from{opacity:0}to{opacity:1}}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    [data-reveal]{opacity:1!important;transform:none!important;transition:none!important}
+    *{animation:none!important}
+  }
+  @media (max-width: 860px){
+    [data-m="nowrap"]{white-space:normal!important;font-size:clamp(28px,7.6vw,44px)!important}
+    [data-m="hero-text"]{max-width:100%!important}
+    [data-m="par"]{height:min(76vh,560px)!important}
+    [data-m="rez-img"]{height:min(56vh,430px)!important}
+    [data-m="dog-row"]{grid-template-columns:auto 1fr!important;column-gap:16px!important;row-gap:14px!important;padding-left:2px!important;padding-right:2px!important}
+    [data-m="dog-cta"]{grid-column:1 / -1;justify-self:start;width:46px!important;height:46px!important}
+    [data-m="gal-item"]{flex:0 0 62vw!important}
+    [data-m="onama-img"]{aspect-ratio:5/4!important}
+    [data-m="form-grid"]{grid-template-columns:1fr!important}
+    [data-m="form-grid"] label{grid-column:auto!important}
+    [data-m="map"]{height:clamp(320px,46vh,420px)!important}
+  }
+  @media (max-width: 620px){
+    html{scrollbar-width:none;-ms-overflow-style:none}
+    html::-webkit-scrollbar{width:0;display:none}
+    section:not([data-m="hero"]){padding-left:18px!important;padding-right:18px!important}
+    section:not([data-m="hero"]){padding-top:clamp(44px,9vw,60px)!important}
+    section:not([data-m="hero"]):not([data-m="nopb"]){padding-bottom:clamp(44px,9vw,60px)!important}
+    [data-m="par"]{height:min(60vh,420px)!important}
+    [data-m="rez-img"]{height:min(44vh,330px)!important}
+    [data-m="map"]{height:clamp(260px,38vh,340px)!important}
+  }
+  ::selection{background:#B3885D;color:#FBF7F2}
+  .noscb::-webkit-scrollbar{display:none}
+  .noscb{scrollbar-width:none}
+</style>
+</helmet>
+
+<div style="min-height:100vh;background:#F2EAE0;display:flex;flex-direction:column">
+
+  <header style="position:{{ headerPos }};top:0;left:0;right:0;z-index:60;background:{{ navBg }};color:{{ navTxt }};box-shadow:{{ navShadow }};backdrop-filter:{{ navBlur }};-webkit-backdrop-filter:{{ navBlur }};transition:background .4s ease,box-shadow .4s ease,color .4s ease">
+    <sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+      <nav style="max-width:1440px;margin:0 auto;padding:0 clamp(20px,2.6vw,36px);height:{{ navH }};display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(12px,1.6vw,24px);transition:height .35s cubic-bezier(.22,1,.36,1)">
+        <a href="#top" onClick="{{ navHome }}" style="display:flex;align-items:center;gap:10px;justify-self:start;transition:color .4s ease;color:{{ navTxt }}" style-hover="color:#B3885D">
+          <span style="font-family:'Prata',Georgia,serif;font-size:{{ logoSize }};letter-spacing:.16em;line-height:1;transition:font-size .35s cubic-bezier(.22,1,.36,1)">KUTAK</span>
+        </a>
+        <div style="display:flex;align-items:center;gap:4px;justify-self:center;padding:4px;border-radius:999px;transition:background .4s ease;background:{{ navGroupBg }}">
+          <a href="#top" onClick="{{ navHome }}" style="padding:8px clamp(10px,1.2vw,16px);border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;transition:background .3s,color .3s;color:{{ cHome }};background:{{ bHome }}" style-hover="color:#B3885D">Početna</a>
+          <a href="#o-nama" onClick="{{ navONama }}" style="padding:8px clamp(10px,1.2vw,16px);border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;transition:background .3s,color .3s;color:{{ cON }};background:{{ bON }}" style-hover="color:#B3885D">O nama</a>
+          <a href="#meni" onClick="{{ navMeni }}" style="padding:8px clamp(10px,1.2vw,16px);border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;transition:background .3s,color .3s;color:{{ cMeni }};background:{{ bMeni }}" style-hover="color:#B3885D">Meni</a>
+          <a href="#desavanja" onClick="{{ navDesavanja }}" style="padding:8px clamp(10px,1.2vw,16px);border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;transition:background .3s,color .3s;color:{{ cDes }};background:{{ bDes }}" style-hover="color:#B3885D">Dešavanja</a>
+          <a href="#kontakt" onClick="{{ navKontakt }}" style="padding:8px clamp(10px,1.2vw,16px);border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;transition:background .3s,color .3s;color:{{ cKon }};background:{{ bKon }}" style-hover="color:#B3885D">Kontakt</a>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;justify-self:end">
+          <a href="tel:+381233107462" style="display:flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid {{ navBorder }};border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.04em;transition:background .3s,border-color .4s,color .4s;color:{{ navTxt }};background:{{ navGhostBg }};white-space:nowrap" style-hover="border-color:#B3885D">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"></path></svg>
+            Pozovi
+          </a>
+          <button type="button" onClick="{{ openForm }}" style="padding:10px 20px;border:0;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.04em;cursor:pointer;transition:background .4s,color .4s,transform .25s;background:{{ ctaBg }};color:{{ ctaTxt }};white-space:nowrap" style-hover="background:#B3885D;color:#FBF7F2;transform:translateY(-1px)">{{ heroBtn1Label }}</button>
+        </div>
+      </nav>
+    </sc-if>
+    <sc-if value="{{ isMobileNav }}" hint-placeholder-val="{{ false }}">
+      <nav style="padding:{{ statusPad }} 20px 0;box-sizing:content-box;height:{{ navHm }};display:flex;align-items:center;justify-content:space-between;gap:16px;transition:height .35s cubic-bezier(.22,1,.36,1)">
+        <a href="#top" onClick="{{ navHome }}" style="display:flex;align-items:center;gap:9px;transition:color .4s ease;color:{{ navTxt }}">
+          <span style="font-family:'Prata',Georgia,serif;font-size:19px;letter-spacing:.14em;line-height:1">KUTAK</span>
+        </a>
+        <button type="button" aria-label="Otvori meni navigacije" onClick="{{ openMenu }}" style="width:44px;height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:999px;cursor:pointer;transition:background .4s,border-color .4s;background:{{ navGhostBg }};border:1px solid {{ navBorder }}" style-hover="border-color:#B3885D">
+          <span style="width:15px;height:1.5px;display:block;transition:background .4s;background:{{ navTxt }}"></span>
+          <span style="width:15px;height:1.5px;display:block;transition:background .4s;background:{{ navTxt }}"></span>
+        </button>
+      </nav>
+    </sc-if>
+  </header>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:100;background:#2F362A;color:#F2EAE0;display:flex;flex-direction:column;padding:{{ menuPadTop }} 24px 40px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font:11px/1 Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9A379;animation:eyebrowGlowDark 3.4s ease-in-out infinite">Kutak bistro &amp; bar</span>
+        <button type="button" aria-label="Zatvori meni" onClick="{{ closeMenu }}" style="width:44px;height:44px;border:1px solid rgba(242,234,224,.28);border-radius:999px;background:transparent;color:#F2EAE0;font-size:18px;line-height:1;cursor:pointer" style-hover="background:rgba(242,234,224,.1)">✕</button>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;max-width:1240px;width:100%;margin:0 auto">
+        <a href="#top" onClick="{{ navHome }}" style="font-family:'Prata',Georgia,serif;font-size:clamp(34px,6vw,64px);line-height:1.15;color:#F2EAE0" style-hover="color:#C9A379">Početna</a>
+        <a href="#o-nama" onClick="{{ navONama }}" style="font-family:'Prata',Georgia,serif;font-size:clamp(34px,6vw,64px);line-height:1.15;color:#F2EAE0" style-hover="color:#C9A379">O nama</a>
+        <a href="#meni" onClick="{{ navMeni }}" style="font-family:'Prata',Georgia,serif;font-size:clamp(34px,6vw,64px);line-height:1.15;color:#F2EAE0" style-hover="color:#C9A379">Meni</a>
+        <a href="#desavanja" onClick="{{ navDesavanja }}" style="font-family:'Prata',Georgia,serif;font-size:clamp(34px,6vw,64px);line-height:1.15;color:#F2EAE0" style-hover="color:#C9A379">Akustične večeri</a>
+        <a href="#rezervacija" onClick="{{ navRezervacija }}" style="font-family:'Prata',Georgia,serif;font-size:clamp(34px,6vw,64px);line-height:1.15;color:#F2EAE0" style-hover="color:#C9A379">Rezervacije</a>
+        <a href="#kontakt" onClick="{{ navKontakt }}" style="font-family:'Prata',Georgia,serif;font-size:clamp(34px,6vw,64px);line-height:1.15;color:#F2EAE0" style-hover="color:#C9A379">Kontakt</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:13px;color:rgba(242,234,224,.6);border-top:1px solid rgba(242,234,224,.16);padding-top:18px">
+        <a href="tel:+381233107462" style="color:#C9A379">023 310-7462</a>
+        <span>Pon–čet 08–23 · Pet–sub 08–00 · Ned 08–23</span>
+        <span>Zrenjanin</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <main id="top" style="flex:1">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div>
+        <section data-m="hero" style="position:relative;overflow:hidden;min-height:{{ heroMinH }};display:flex;align-items:{{ heroAlign }}">
+          <div aria-hidden="true" data-m="hero-img" style="position:absolute;top:0;right:0;bottom:0;width:{{ heroImgW }};pointer-events:none;z-index:0;overflow:hidden">
+            <div style="position:absolute;inset:8% 0 10% 12%;background:radial-gradient(58% 46% at 52% 50%,rgba(214,146,74,.26),rgba(179,136,93,0) 76%);filter:blur(54px);opacity:{{ heroGlow }}"></div>
+            <img src="images/koktel-hero.png" alt="Koktel u KUTKU" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ heroImgPos }};filter:saturate(.94) contrast(1.02);-webkit-mask-image:{{ heroImgMask }};mask-image:{{ heroImgMask }};-webkit-mask-composite:source-in;mask-composite:intersect;animation:kutakZoom 2s cubic-bezier(.22,1,.36,1) both;opacity:{{ heroImgFade }}" />
+          </div>
+          <div aria-hidden="true" style="position:absolute;inset:0;z-index:0;pointer-events:none;background:{{ heroScrim }}"></div>
+          <div style="position:relative;z-index:1;width:100%;max-width:1440px;margin:0 auto;padding:{{ heroPad }}">
+            <div data-m="hero-text" style="max-width:{{ heroTextMax }};text-align:left" data-reveal="">
+              <p style="margin:0;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:{{ heroEyebrow }};animation:eyebrowGlow 3.4s ease-in-out infinite">Zrenjanin · od 2026.</p>
+              <h1 style="margin:20px 0 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:{{ heroH1 }};line-height:1.04;letter-spacing:-.025em;color:{{ heroTitleColor }};text-wrap:balance">Bistro &amp; bar u vašem kutku grada</h1>
+              <p style="margin:22px 0 0;max-width:38ch;font-size:15.5px;line-height:1.65;color:{{ heroBodyColor }}">Doručak od 8, večera do kasno, koktel list i akustika vikendom.</p>
+              <div style="display:flex;flex-wrap:nowrap;gap:10px;margin-top:28px">
+                <button type="button" onClick="{{ openForm }}" style="flex:{{ heroBtnFlex }};text-align:center;padding:15px 24px;border:1px solid {{ heroBtnBorder }};border-radius:999px;background:{{ heroBtnBg }};color:{{ heroBtnTxt }};font-size:13.5px;letter-spacing:.06em;cursor:pointer;transition:background .2s,transform .2s" style-hover="background:#2F362A;transform:translateY(-1px)">{{ heroBtn1Label }}</button>
+                <a href="#meni" onClick="{{ navMeni }}" style="flex:{{ heroBtnFlex }};text-align:center;padding:15px 24px;border:1px solid {{ heroBtn2Border }};border-radius:999px;color:{{ heroBtn2Txt }};font-size:13.5px;letter-spacing:.06em;transition:background .2s,transform .2s" style-hover="background:#E6DACB;transform:translateY(-1px)">{{ heroBtn2Label }}</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="meni-sekcija" data-m="nopb" style="padding:clamp(72px,10vw,150px) 24px 0;text-align:center">
+          <div style="max-width:1280px;margin:0 auto">
+            <div data-reveal="">
+              <p style="margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 3.4s ease-in-out infinite">Meni</p>
+              <h2 data-m="nowrap" style="margin:16px auto 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:min(4.3vw,64px);line-height:1.08;letter-spacing:-.02em;white-space:nowrap">Kuhinja koja radi od jutra do kasno</h2>
+              <p style="margin:18px auto 0;max-width:40ch;font-size:15px;line-height:1.6;color:#6B7161">Doručak, burgeri, paste, roštilj i salate.</p>
+              <a href="#meni" onClick="{{ navMeni }}" style="display:inline-block;margin-top:26px;padding:13px 26px;border:1px solid #47503D;border-radius:999px;color:#47503D;font-size:14px;transition:background .2s,transform .2s" style-hover="background:#E6DACB;transform:translateY(-1px)">Pogledaj ceo meni</a>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:clamp(40px,5vw,64px);text-align:left">
+              <sc-for list="{{ istaknuto }}" as="it" hint-placeholder-count="3">
+                <article data-reveal="" style="display:flex;flex-direction:column;gap:16px">
+                  <div style="width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(135deg,#E6DACB 0 10px,#EFE6DA 10px 20px);display:flex;align-items:center;justify-content:center;transition:transform .5s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.04)">
+                    <sc-if value="{{ it.imaSliku }}" hint-placeholder-val="{{ false }}">
+                      <div role="img" aria-label="{{ it.naziv }}" style="width:100%;height:100%;background-image:{{ it.bg }};background-size:cover;background-position:center"></div>
+                    </sc-if>
+                    <sc-if value="{{ it.bezSlike }}" hint-placeholder-val="{{ true }}">
+                      <span style="font:11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6B7161">{{ it.slika }}</span>
+                    </sc-if>
+                  </div>
+                  <div>
+                    <div style="display:flex;align-items:baseline;gap:10px">
+                      <span style="font-family:'Prata',Georgia,serif;font-size:24px;line-height:1.2;white-space:nowrap">{{ it.naziv }}</span>
+                      <span style="flex:1;height:1px;background:#B3885D;opacity:.5"></span>
+                      <span style="font-size:14px;color:#47503D;white-space:nowrap">{{ it.cena }}</span>
+                    </div>
+                    <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:#6B7161">{{ it.opis }}</p>
+                  </div>
+                </article>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+
+        <section id="o-nama-sekcija" style="position:relative;margin-top:clamp(72px,10vw,150px);padding:clamp(72px,9vw,130px) clamp(24px,4vw,56px);background:radial-gradient(120% 100% at 78% 30%,#39422F 0%,#2F362A 52%,#262C1F 100%);color:#F2EAE0;overflow:hidden">
+          <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:clamp(32px,5vw,72px)">
+            <div style="flex:1 1 380px;min-width:min(100%,380px)" data-reveal="">
+              <p style="margin:0;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#C9A379;animation:eyebrowGlowDark 3.4s ease-in-out infinite">O nama</p>
+              <h2 style="margin:20px 0 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:clamp(32px,4.2vw,60px);line-height:1.04;letter-spacing:-.02em;color:#F2EAE0;text-wrap:balance">Mesto koje se gradi polako</h2>
+              <p style="margin:22px 0 0;max-width:46ch;font-size:15px;line-height:1.8;color:rgba(242,234,224,.7)">KUTAK je kvartovski bistro i bar u Zrenjaninu. Otvoren 2026, sa idejom da se ovde dođe ujutru na kafu i ostane do večeri – kuhinja radi ceo dan, bar do kasno, a vikendom se svira akustika.</p>
+              <div style="display:grid;grid-template-columns:{{ statsCols }};gap:1px;margin-top:clamp(32px,4vw,48px);background:rgba(242,234,224,.14)">
+                <div style="background:#2F362A;padding:18px 16px">
+                  <p style="margin:0;font-family:'Prata',Georgia,serif;font-size:26px;line-height:1;color:#C9A379">08:00</p>
+                  <p style="margin:8px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,234,224,.55)">Doručak svaki dan</p>
+                </div>
+                <div style="background:#2F362A;padding:18px 16px">
+                  <p style="margin:0;font-family:'Prata',Georgia,serif;font-size:26px;line-height:1;color:#C9A379">120+</p>
+                  <p style="margin:8px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,234,224,.55)">Jela i pića na meniju</p>
+                </div>
+                <div style="background:#2F362A;padding:18px 16px">
+                  <p style="margin:0;font-family:'Prata',Georgia,serif;font-size:26px;line-height:1;color:#C9A379">Pet–Sub</p>
+                  <p style="margin:8px 0 0;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,234,224,.55)">Akustika od 21h</p>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,3vw,38px)">
+                <a href="#meni" onClick="{{ navMeni }}" style="padding:14px 28px;border:1px solid #F2EAE0;border-radius:999px;background:#F2EAE0;color:#2F362A;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:all .3s ease" style-hover="background:#C9A379;border-color:#C9A379;color:#2F362A">Pogledaj meni</a>
+                <a href="#kontakt" onClick="{{ navKontakt }}" style="padding:14px 28px;border:1px solid rgba(242,234,224,.38);border-radius:999px;color:#F2EAE0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:all .3s ease" style-hover="border-color:#F2EAE0;background:rgba(242,234,224,.08);color:#F2EAE0">Gde smo</a>
+              </div>
+            </div>
+            <div style="flex:1 1 420px;min-width:min(100%,320px)" data-reveal="">
+              <div data-m="onama-img" style="position:relative;width:100%;aspect-ratio:4/3">
+                <div aria-hidden="true" style="position:absolute;inset:-12%;background:radial-gradient(52% 48% at 52% 50%,rgba(201,163,121,.22),rgba(201,163,121,0) 72%);filter:blur(50px)"></div>
+                <div role="img" aria-label="Ulaz u KUTAK uveče" style="position:absolute;inset:0;background-image:url(images/kutak-eksterijer.png);background-size:cover;background-position:52% 46%;-webkit-mask-image:radial-gradient(66% 68% at 50% 50%,#000 18%,rgba(0,0,0,.75) 50%,rgba(0,0,0,.3) 76%,transparent 100%);mask-image:radial-gradient(66% 68% at 50% 50%,#000 18%,rgba(0,0,0,.75) 50%,rgba(0,0,0,.3) 76%,transparent 100%)"></div>
+              </div>
+              <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+                <a href="{{ mapsLink }}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;margin:14px 0 0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,234,224,.62);border-bottom:1px solid rgba(201,163,121,.5);padding-bottom:3px">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
+                  Zrenjanin · {{ adresa }}
+                </a>
+              </sc-if>
+              <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+                <p style="margin:14px 0 0;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(242,234,224,.42)">Zrenjanin · {{ adresa }}</p>
+              </sc-if>
+            </div>
+          </div>
+        </section>
+
+        <section style="padding:clamp(72px,10vw,150px) 0 0;text-align:center">
+          <div style="padding:0 24px" data-reveal="">
+            <p style="margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 3.4s ease-in-out infinite">Atmosfera</p>
+            <h2 data-m="nowrap" style="margin:16px auto 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:min(4.3vw,64px);line-height:1.08;letter-spacing:-.02em;white-space:nowrap">Jutarnja kafa, večernja svetlost</h2>
+            <p style="margin:18px auto 0;max-width:40ch;font-size:15px;line-height:1.6;color:#6B7161">Isti prostor, dva različita raspoloženja.</p>
+          </div>
+          <div style="margin-top:clamp(36px,4vw,56px);overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)">
+            <div style="display:flex;gap:10px;width:max-content;animation:galerijaVrti 42s linear infinite">
+            <sc-for list="{{ galerija }}" as="g" hint-placeholder-count="8">
+              <div data-m="gal-item" style="flex:0 0 clamp(220px,24vw,420px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(135deg,#E6DACB 0 10px,#EFE6DA 10px 20px);display:flex;align-items:center;justify-content:center">
+                <span style="font:11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6B7161">{{ g }}</span>
+              </div>
+            </sc-for>
+            </div>
+          </div>
+        </section>
+
+        <section data-m="par" style="position:relative;margin-top:clamp(72px,10vw,150px);height:min(92vh,820px);overflow:hidden;clip-path:inset(0);background:radial-gradient(120% 90% at 62% 45%,#39422F 0%,#2A3125 55%,#1F241C 100%)">
+          <div aria-hidden="true" style="position:fixed;top:-2px;left:0;width:100%;height:calc(100vh + 4px);pointer-events:none">
+            <img src="images/bar-parallax.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 42%;filter:saturate(1.02) contrast(1.02)" />
+            <div style="position:absolute;inset:0;background:linear-gradient(100deg,rgba(24,28,21,.9) 0%,rgba(24,28,21,.66) 34%,rgba(24,28,21,.14) 62%,rgba(24,28,21,.3) 100%)"></div>
+          </div>
+          <div aria-hidden="true" style="position:absolute;left:0;right:0;top:-1px;height:9%;background:linear-gradient(to bottom,rgba(242,234,224,.7) 0,rgba(242,234,224,.18) 50%,rgba(242,234,224,0) 100%);pointer-events:none;z-index:1"></div>
+          <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(to top,#2F362A 0,rgba(47,54,42,.45) 52%,rgba(47,54,42,0) 100%);pointer-events:none;z-index:1"></div>
+          <div style="position:relative;z-index:1;height:100%;max-width:1440px;margin:0 auto;padding:0 clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start">
+            <p style="margin:0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#C9A379;animation:eyebrowGlowDark 3.4s ease-in-out infinite">Bar u KUTKU</p>
+            <h2 style="margin:18px 0 0;max-width:16ch;font-family:'Prata',Georgia,serif;font-weight:400;font-size:clamp(32px,4.4vw,62px);line-height:1.04;letter-spacing:-.02em;color:#F2EAE0;text-wrap:balance">Večeri koje počinju jednim koktelom</h2>
+            <p style="margin:20px 0 0;max-width:32ch;font-size:14.5px;line-height:1.7;color:rgba(242,234,224,.66)">Klasici, autorski koktel list i vinska karta — do kasno, svake večeri.</p>
+          </div>
+        </section>
+
+        <section id="rezervacija-sekcija" style="position:relative;z-index:2;background:#2F362A;color:#F2EAE0">
+          <div style="padding:clamp(72px,9vw,130px) 24px clamp(56px,6vw,90px);text-align:center;max-width:1280px;margin:0 auto" data-reveal="">
+            <p style="margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#C9A379;animation:eyebrowGlowDark 3.4s ease-in-out infinite">Rezervacije</p>
+            <h2 data-m="nowrap" style="margin:16px auto 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:min(4.3vw,64px);line-height:1.08;letter-spacing:-.02em;white-space:nowrap;color:#F2EAE0">Sto vas čeka kad god stignete</h2>
+            <p style="margin:18px auto 0;max-width:40ch;font-size:15px;line-height:1.6;color:rgba(242,234,224,.66)">Rezervišite unapred za veče i vikend.</p>
+            <div style="display:flex;flex-wrap:wrap-reverse;gap:12px;justify-content:center;margin-top:30px">
+              <a href="tel:+381233107462" style="padding:14px 28px;border:1px solid rgba(242,234,224,.4);border-radius:999px;color:#F2EAE0;font-size:14px;transition:background .2s,transform .2s" style-hover="background:rgba(242,234,224,.1);transform:translateY(-1px);color:#F2EAE0">Pozovi 023 310-7462</a>
+              <button type="button" onClick="{{ openForm }}" style="padding:14px 28px;border:1px solid #F2EAE0;border-radius:999px;background:#F2EAE0;color:#2F362A;font-size:14px;cursor:pointer;transition:background .2s,transform .2s" style-hover="background:#C9A379;transform:translateY(-1px)">{{ heroBtn1Label }}</button>
+            </div>
+          </div>
+          <div data-m="rez-img" style="position:relative;width:100%;height:min(86vh,760px);overflow:hidden;background:#232920">
+            <img src="images/enterijer-uvece.png" alt="Enterijer KUTKA uveče" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(1.02);-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 9%,#000 22%,#000 72%,rgba(0,0,0,.55) 92%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.6) 9%,#000 22%,#000 72%,rgba(0,0,0,.55) 92%,transparent 100%)" />
+            <div style="position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to bottom,rgba(242,234,224,0) 0,rgba(242,234,224,.35) 62%,#F2EAE0 100%);pointer-events:none"></div>
+          </div>
+        </section>
+
+        <section id="desavanja-sekcija" data-m="nopb" style="padding:clamp(72px,10vw,150px) 24px 0;text-align:center">
+          <div style="max-width:1280px;margin:0 auto">
+            <div data-reveal="">
+              <p style="margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 3.4s ease-in-out infinite">Dešavanja</p>
+              <h2 data-m="nowrap" style="margin:16px auto 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:min(4.3vw,64px);line-height:1.08;letter-spacing:-.02em;white-space:nowrap">Akustične večeri u KUTKU</h2>
+              <p style="margin:18px auto 0;max-width:42ch;font-size:15px;line-height:1.6;color:#6B7161">Živa muzika, bez pojačavanja tona razgovora.</p>
+              <a href="#desavanja" onClick="{{ navDesavanja }}" style="display:inline-block;margin-top:26px;padding:13px 26px;border:1px solid #47503D;border-radius:999px;color:#47503D;font-size:14px;transition:background .2s,transform .2s" style-hover="background:#E6DACB;transform:translateY(-1px)">Sva dešavanja</a>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:clamp(40px,5vw,64px);text-align:left">
+              <sc-for list="{{ dogadjaji }}" as="d" hint-placeholder-count="3">
+                <a href="#desavanja" onClick="{{ navDesavanja }}" style="display:block;color:#2F362A;transition:transform .3s cubic-bezier(.22,1,.36,1)" style-hover="transform:translateY(-4px);color:#2F362A">
+                  <article data-reveal="" style="display:flex;flex-direction:column;gap:14px">
+                    <div style="width:100%;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(135deg,#E6DACB 0 10px,#EFE6DA 10px 20px);display:flex;align-items:center;justify-content:center">
+                      <span style="font:11px/1 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#6B7161">{{ d.slika }}</span>
+                    </div>
+                    <div>
+                      <div style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:#6B7161">
+                        <span style="width:13px;height:13px;border:1.2px solid #B3885D;border-radius:3px;display:block"></span>
+                        <span>{{ d.datum }}</span>
+                      </div>
+                      <h3 style="margin:8px 0 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:26px;line-height:1.2">{{ d.naziv }}</h3>
+                    </div>
+                  </article>
+                </a>
+              </sc-for>
+            </div>
+          </div>
+        </section>
+
+        <section data-m="nopb" style="padding:clamp(28px,3vw,44px) 24px 0;display:flex;justify-content:center">
+          <a href="https://glovoapp.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:14px;padding:12px 22px;border:1px solid #E6DACB;border-radius:999px;background:#FBF7F2;transition:border-color .25s,background .25s" style-hover="border-color:#B3885D;background:#F7F0E7">
+            <span style="font-family:'Prata',Georgia,serif;font-size:14px;letter-spacing:.14em;line-height:1;color:#2F362A">KUTAK</span>
+            <span style="width:1px;height:18px;background:#E6DACB;display:block"></span>
+            <span style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#9AA08F">Dostava uz</span>
+            <span style="font-size:13px;font-weight:600;letter-spacing:.02em;color:#47503D">Glovo</span>
+          </a>
+        </section>
+
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMeni }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:clamp(32px,4vw,52px) 24px 0">
+        <div style="max-width:1280px;margin:0 auto;text-align:center" data-reveal="">
+          <p style="margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 3.4s ease-in-out infinite">Meni</p>
+          <h2 data-m="nowrap" style="margin:16px auto 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:min(4.3vw,64px);line-height:1.05;letter-spacing:-.02em;max-width:none;white-space:nowrap">Sve što izlazi iz naše kuhinje</h2>
+          <p style="margin:18px auto 0;max-width:44ch;font-size:15px;line-height:1.6;color:#6B7161">Cene su u dinarima, kuhinja radi ceo dan.</p>
+        </div>
+        <div style="position:sticky;top:70px;z-index:40;margin:clamp(20px,2.4vw,32px) 0 0;display:flex;justify-content:center;pointer-events:none">
+          <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+            <div style="pointer-events:auto;width:min(1240px,calc(100vw - 32px));display:flex;justify-content:space-between;align-items:center;gap:2px;padding:5px;background:rgba(251,247,242,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #E6DACB;border-radius:999px;box-shadow:0 8px 28px -16px rgba(47,54,42,.4)">
+              <sc-for list="{{ kategorijeNav }}" as="k" hint-placeholder-count="6">
+                <a href="{{ k.href }}" onClick="{{ k.klik }}" style="flex:0 1 auto;padding:9px clamp(8px,1vw,14px);border-radius:999px;font-size:clamp(10px,.85vw,11.5px);font-weight:500;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;text-align:center;transition:background .25s,color .25s;color:{{ k.boja }};background:{{ k.pozadina }}" style-hover="background:#E6DACB">{{ k.kratko }}</a>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ narrow }}" hint-placeholder-val="{{ false }}">
+            <div style="pointer-events:auto;position:relative;width:100%;max-width:100%;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)">
+              <div class="noscb" ref="{{ railRef }}" style="display:flex;gap:3px;padding:6px 20px;overflow-x:auto">
+                <sc-for list="{{ kategorijeNav }}" as="k" hint-placeholder-count="6">
+                  <a href="{{ k.href }}" onClick="{{ k.klik }}" style="flex:0 0 auto;padding:10px 15px;border-radius:999px;font-size:11.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;border:1px solid #E6DACB;transition:background .25s,color .25s;color:{{ k.boja }};background:{{ k.pozadinaM }}">{{ k.kratko }}</a>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+        <div style="max-width:1280px;margin:0 auto">
+          <sc-for list="{{ meni }}" as="kat" hint-placeholder-count="4">
+            <section id="{{ kat.id }}" style="padding:clamp(32px,3.6vw,54px) 0 0;scroll-margin-top:170px">
+              <h3 style="margin:0 0 8px;font-family:'Prata',Georgia,serif;font-weight:400;font-size:clamp(30px,3.4vw,44px);line-height:1.1;letter-spacing:-.01em">{{ kat.naziv }}</h3>
+              <div style="height:1px;background:#E6DACB;margin-bottom:14px"></div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 clamp(32px,4vw,64px)">
+                <sc-for list="{{ kat.stavke }}" as="s" hint-placeholder-count="6">
+                  <div style="padding:16px 0;border-bottom:1px solid #E6DACB">
+                    <div style="display:flex;align-items:baseline;gap:10px;min-width:0">
+                      <span style="flex:0 1 auto;min-width:0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:17px;color:#2F362A;overflow-wrap:break-word">{{ s.naziv }}</span>
+                      <span style="flex:1 1 12px;min-width:10px;height:1px;background:#B3885D;opacity:.4"></span>
+                      <span style="flex:none;font-size:14px;color:#47503D;white-space:nowrap">{{ s.cena }}</span>
+                    </div>
+                    <p style="margin:6px 0 0;font-size:13px;line-height:1.6;color:#6B7161;text-wrap:pretty">{{ s.opis }}</p>
+                  </div>
+                </sc-for>
+              </div>
+            </section>
+          </sc-for>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:clamp(28px,3vw,44px) 0 0">
+            <button type="button" onClick="{{ openForm }}" style="padding:14px 28px;border:1px solid #47503D;border-radius:999px;background:#47503D;color:#F2EAE0;font-size:14px;cursor:pointer;transition:background .2s,transform .2s" style-hover="background:#2F362A;transform:translateY(-1px)">{{ heroBtn1Label }}</button>
+            <a href="tel:+381233107462" style="padding:14px 28px;border:1px solid #47503D;border-radius:999px;color:#47503D;font-size:14px;transition:background .2s,transform .2s" style-hover="background:#E6DACB;transform:translateY(-1px)">Pozovi 023 310-7462</a>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isDesavanja }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:clamp(56px,8vw,96px) clamp(24px,4vw,56px) 0">
+        <div style="max-width:1280px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px" data-reveal="">
+          <div style="flex:1 1 420px">
+            <p style="margin:0;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 3.4s ease-in-out infinite">Dešavanja</p>
+            <h2 style="margin:18px 0 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance">Akustične večeri u KUTKU</h2>
+          </div>
+          <div style="flex:0 1 340px;padding-bottom:6px">
+            <p style="margin:0;font-size:14.5px;line-height:1.7;color:#6B7161">Živa muzika petkom i subotom od 21 sat. Ulaz slobodan, rezervacija poželjna — mesta uz šank se pune prva.</p>
+            <button type="button" onClick="{{ openForm }}" style="margin-top:18px;padding:13px 26px;border:1px solid #47503D;border-radius:999px;background:#47503D;color:#F2EAE0;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .3s ease" style-hover="background:#2F362A">Rezerviši sto</button>
+          </div>
+        </div>
+
+        <div style="max-width:1280px;margin:clamp(44px,5vw,72px) auto 0;border-top:1px solid rgba(47,54,42,.16)">
+          <sc-for list="{{ sviDogadjaji }}" as="d" hint-placeholder-count="6">
+            <article data-reveal="" data-m="dog-row" style="display:grid;grid-template-columns:minmax(72px,auto) 1fr auto;align-items:center;gap:clamp(18px,3vw,44px);padding:clamp(20px,2.4vw,30px) clamp(8px,1.4vw,20px);border-bottom:1px solid rgba(47,54,42,.16);transition:background .35s ease,padding-left .35s ease" style-hover="background:#EDE3D6;padding-left:clamp(16px,2.2vw,32px)">
+              <div style="display:flex;flex-direction:column;align-items:flex-start;line-height:1">
+                <span style="font-family:'Prata',Georgia,serif;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.02em;color:#2F362A">{{ d.broj }}</span>
+                <span style="margin-top:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#B3885D">{{ d.mesec }}</span>
+              </div>
+              <div style="min-width:0">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+                  <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6B7161">{{ d.dan }}</span>
+                  <span style="width:4px;height:4px;border-radius:50%;background:#B3885D"></span>
+                  <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6B7161">{{ d.vreme }}</span>
+                </div>
+                <h3 style="margin:10px 0 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:clamp(22px,2.4vw,32px);line-height:1.15;letter-spacing:-.015em;text-wrap:pretty">{{ d.naziv }}</h3>
+                <p style="margin:8px 0 0;max-width:56ch;font-size:13.5px;line-height:1.65;color:#6B7161">{{ d.opis }}</p>
+              </div>
+              <button type="button" onClick="{{ openForm }}" aria-label="Rezerviši sto" data-m="dog-cta" style="width:52px;height:52px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(47,54,42,.28);border-radius:50%;background:transparent;color:#47503D;font-size:18px;line-height:1;cursor:pointer;transition:all .35s cubic-bezier(.22,1,.36,1)" style-hover="background:#B3885D;border-color:#B3885D;color:#FBF7F2;transform:rotate(-45deg)">→</button>
+            </article>
+          </sc-for>
+        </div>
+
+        <p style="max-width:1280px;margin:clamp(28px,3vw,40px) auto 0;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#6B7161">Program se objavljuje nedeljno na Instagramu — <a href="{{ instagramUrl }}" target="_blank" rel="noopener" style="color:#B3885D;border-bottom:1px solid rgba(179,136,93,.4)" style-hover="color:#2F362A">{{ instagram }}</a></p>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isKontakt }}" hint-placeholder-val="{{ false }}">
+      <div style="padding:clamp(32px,4vw,52px) 24px 0">
+        <div style="max-width:1280px;margin:0 auto;text-align:center" data-reveal="">
+          <p style="margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 3.4s ease-in-out infinite">Kontakt</p>
+          <h2 data-m="nowrap" style="margin:14px auto 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:clamp(26px,4.3vw,64px);line-height:1.05;letter-spacing:-.02em;white-space:nowrap">Nađite nas i javite se</h2>
+        </div>
+        <div style="max-width:1280px;margin:clamp(28px,3.4vw,44px) auto 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:clamp(20px,2.4vw,32px);align-items:start">
+          <div style="display:flex;flex-direction:column;gap:clamp(20px,2.4vw,32px)">
+            <div data-reveal="" style="padding:20px 22px;background:#2F362A;border:1px solid #2F362A;border-radius:16px;color:#F2EAE0">
+              <div style="display:flex;align-items:center;gap:9px">
+                <span style="flex:0 0 auto;display:flex;color:#C9A379">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
+                </span>
+                <p style="margin:0;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#C9A379;animation:eyebrowGlowDark 3.4s ease-in-out infinite">Adresa</p>
+              </div>
+              <p style="margin:10px 0 0;font-family:'Prata',Georgia,serif;font-size:clamp(22px,1.9vw,28px);line-height:1.2">{{ ulica }} {{ broj }}</p>
+              <p style="margin:5px 0 0;font-size:13px;color:rgba(242,234,224,.6)">23000 Zrenjanin, Srbija</p>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">
+                <a href="{{ mapsUputstva }}" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;background:#F2EAE0;color:#2F362A;font-size:13px;font-weight:500;transition:background .2s" style-hover="background:#C9A379;color:#2F362A">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"></path><circle cx="12" cy="10" r="2.4"></circle></svg>
+                  Uputstva do lokala
+                </a>
+                <a href="{{ mapsLink }}" target="_blank" rel="noopener" style="padding:11px 20px;border:1px solid rgba(242,234,224,.38);border-radius:999px;color:#F2EAE0;font-size:13px;transition:background .2s" style-hover="background:rgba(242,234,224,.12);color:#F2EAE0">Google Maps</a>
+              </div>
+            </div>
+            <div data-reveal="" style="padding:22px 24px;background:#FBF7F2;border:1px solid #E6DACB;border-radius:16px">
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:8px">
+                <p style="margin:0;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 3.4s ease-in-out infinite">Radno vreme</p>
+                <span style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:#47503D"><span style="width:7px;height:7px;border-radius:999px;background:{{ statusBoja }};display:block"></span>{{ status }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column">
+                <sc-for list="{{ radnoVreme }}" as="r" hint-placeholder-count="3">
+                  <div style="display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #E6DACB;font-size:13.5px;font-weight:{{ r.tezina }};color:{{ r.boja }}">
+                    <span style="display:flex;align-items:center;gap:7px"><span style="width:5px;height:5px;border-radius:999px;background:{{ r.tacka }};display:block"></span>{{ r.dan }}</span>
+                    <span>{{ r.sat }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+            <div data-reveal="" style="padding:22px 24px;background:#FBF7F2;border:1px solid #E6DACB;border-radius:16px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px">
+              <div>
+                <p style="margin:0 0 12px;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 3.4s ease-in-out infinite">Telefon</p>
+                <a href="tel:+381233107462" style="font-family:'Prata',Georgia,serif;font-size:26px;line-height:1.2;color:#2F362A">023 310-7462</a>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <a href="{{ instagramUrl }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid #E6DACB;border-radius:999px;color:#47503D;transition:background .2s,color .2s" style-hover="background:#47503D;color:#F2EAE0">
+                  <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"></circle></svg>
+                </a>
+                <button type="button" onClick="{{ openForm }}" style="padding:13px 22px;border:1px solid #47503D;border-radius:999px;background:#47503D;color:#F2EAE0;font-size:13px;font-weight:500;cursor:pointer;transition:background .2s" style-hover="background:#2F362A">Rezerviši sto</button>
+              </div>
+            </div>
+          </div>
+          <div data-reveal="" style="border:1px solid #E6DACB;border-radius:16px;overflow:hidden;background:#FBF7F2">
+            <iframe title="Mapa — KUTAK bistro &amp; bar, Zrenjanin" src="https://www.openstreetmap.org/export/embed.html?bbox=20.3846%2C45.3754%2C20.4006%2C45.3834&amp;layer=mapnik&amp;marker=45.3794068%2C20.3926318" loading="lazy" data-m="map" style="width:100%;height:clamp(420px,58vh,620px);border:0;display:block"></iframe>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:14px 20px;border-top:1px solid #E6DACB;font-size:12.5px;color:#6B7161">
+              <span>45.3794068, 20.3926318</span>
+              <a href="{{ mapsUputstva }}" target="_blank" rel="noopener" style="color:#47503D;border-bottom:1px solid #B3885D;padding-bottom:2px">Navigacija</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </sc-if>
+
+  </main>
+
+  <sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:120;background:rgba(47,54,42,.55);backdrop-filter:blur(4px);display:flex;align-items:flex-end;justify-content:center;padding:0" onClick="{{ closeForm }}">
+      <div role="dialog" aria-modal="true" aria-label="Rezervacija stola" onClick="{{ stopClick }}" style="width:100%;max-width:560px;max-height:92vh;overflow-y:auto;background:#FBF7F2;border:1px solid #E6DACB;border-radius:20px 20px 0 0;padding:clamp(24px,4vw,36px)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+          <div>
+            <p style="margin:0;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 3.4s ease-in-out infinite">Rezervacija</p>
+            <h3 style="margin:10px 0 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:32px;line-height:1.1">Rezerviši sto u KUTKU</h3>
+          </div>
+          <button type="button" aria-label="Zatvori formu" onClick="{{ closeForm }}" style="flex:0 0 auto;width:44px;height:44px;border:1px solid #E6DACB;border-radius:999px;background:transparent;color:#47503D;font-size:16px;cursor:pointer" style-hover="background:#E6DACB">✕</button>
+        </div>
+
+        <sc-if value="{{ formPoslato }}" hint-placeholder-val="{{ false }}">
+          <div style="margin-top:24px;padding:22px;border:1px solid #B3885D;border-radius:12px;background:#F2EAE0">
+            <p style="margin:0;font-family:'Prata',Georgia,serif;font-size:24px;line-height:1.3">Hvala, vaš zahtev je poslat.</p>
+            <p style="margin:8px 0 0;font-size:13.5px;line-height:1.6;color:#6B7161">Javljamo se telefonom radi potvrde. Za brže — pozovite 023 310-7462.</p>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ formAktivna }}" hint-placeholder-val="{{ true }}">
+          <div data-m="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px">
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B7161;grid-column:span 2">Ime i prezime
+              <input type="text" value="{{ f.ime }}" onChange="{{ onIme }}" placeholder="Marko Marković" style="padding:12px 14px;border:1px solid #E6DACB;border-radius:10px;background:#FBF7F2;font-size:14.5px;color:#2F362A;text-transform:none;letter-spacing:normal" />
+              <span style="font-size:12px;color:#B3885D;text-transform:none;letter-spacing:normal">{{ e.ime }}</span>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B7161">Telefon
+              <input type="tel" value="{{ f.telefon }}" onChange="{{ onTelefon }}" placeholder="06x xxx xxxx" style="padding:12px 14px;border:1px solid #E6DACB;border-radius:10px;background:#FBF7F2;font-size:14.5px;color:#2F362A;letter-spacing:normal" />
+              <span style="font-size:12px;color:#B3885D;text-transform:none;letter-spacing:normal">{{ e.telefon }}</span>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B7161">Broj osoba
+              <input type="number" min="1" max="20" value="{{ f.osobe }}" onChange="{{ onOsobe }}" style="padding:12px 14px;border:1px solid #E6DACB;border-radius:10px;background:#FBF7F2;font-size:14.5px;color:#2F362A;letter-spacing:normal" />
+              <span style="font-size:12px;color:#B3885D;text-transform:none;letter-spacing:normal">{{ e.osobe }}</span>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B7161">Datum
+              <div style="position:relative">
+                <button type="button" onClick="{{ toggleKal }}" aria-haspopup="dialog" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #E6DACB;border-radius:10px;background:#FBF7F2;font-family:Inter,sans-serif;font-size:14.5px;color:{{ datumColor }};letter-spacing:normal;text-align:left;cursor:pointer;transition:border-color .25s" style-hover="border-color:#B3885D">
+                  <span>{{ datumLabel }}</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#B3885D" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"></rect><path d="M8 3v3M16 3v3M3.5 10h17"></path></svg>
+                </button>
+                <sc-if value="{{ kalOpen }}" hint-placeholder-val="{{ false }}">
+                  <div onClick="{{ kalZatvori }}" style="position:fixed;inset:0;z-index:190;background:{{ popBack }};backdrop-filter:{{ popBlur }}"></div>
+                  <div role="dialog" aria-label="Izbor datuma" style="position:{{ popPos }};z-index:200;top:{{ kalTop }};left:{{ kalLeft }};transform:{{ popTr }};width:{{ popW }};padding:16px;background:#FBF7F2;border:1px solid #E3D6C6;border-radius:18px;box-shadow:0 34px 70px -28px rgba(47,54,42,.42)">
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+                      <button type="button" onClick="{{ kalPrev }}" aria-label="Prethodni mesec" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #E3D6C6;border-radius:999px;background:#F2EAE0;color:#47503D;cursor:pointer;transition:all .25s" style-hover="background:#2F362A;color:#F2EAE0;border-color:#2F362A">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"></path></svg>
+                      </button>
+                      <p style="margin:0;font-family:'Prata',Georgia,serif;font-size:15px;letter-spacing:.02em;color:#2F362A;text-transform:none">{{ kalNaslov }}</p>
+                      <button type="button" onClick="{{ kalNext }}" aria-label="Sledeći mesec" style="width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:1px solid #E3D6C6;border-radius:999px;background:#F2EAE0;color:#47503D;cursor:pointer;transition:all .25s" style-hover="background:#2F362A;color:#F2EAE0;border-color:#2F362A">
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"></path></svg>
+                      </button>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:14px">
+                      <sc-for list="{{ kalDani }}" as="d" hint-placeholder-count="7">
+                        <span style="text-align:center;font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:#B3885D">{{ d }}</span>
+                      </sc-for>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:6px">
+                      <sc-for list="{{ kalCelije }}" as="c" hint-placeholder-count="35">
+                        <button type="button" onClick="{{ c.klik }}" disabled="{{ c.disabled }}" style="height:40px;display:flex;align-items:center;justify-content:center;border:1px solid {{ c.border }};border-radius:10px;background:{{ c.bg }};color:{{ c.color }};font-family:Inter,sans-serif;font-size:13.5px;letter-spacing:normal;cursor:{{ c.cursor }};transition:background .2s,color .2s,border-color .2s" style-hover="border-color:#B3885D">{{ c.dan }}</button>
+                      </sc-for>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #E6DACB">
+                      <button type="button" onClick="{{ kalObrisi }}" style="padding:8px 14px;border:1px solid #E3D6C6;border-radius:999px;background:transparent;color:#6B7161;font-size:12px;letter-spacing:normal;text-transform:none;cursor:pointer;transition:all .25s" style-hover="border-color:#B3885D;color:#2F362A">Obriši</button>
+                      <button type="button" onClick="{{ kalDanas }}" style="padding:8px 16px;border:0;border-radius:999px;background:#47503D;color:#F2EAE0;font-size:12px;letter-spacing:normal;text-transform:none;cursor:pointer;transition:background .25s" style-hover="background:#B3885D">Danas</button>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+              <span style="font-size:12px;color:#B3885D;text-transform:none;letter-spacing:normal">{{ e.datum }}</span>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B7161">Vreme
+              <div style="position:relative">
+                <button type="button" onClick="{{ toggleVreme }}" aria-haspopup="listbox" style="width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #E6DACB;border-radius:10px;background:#FBF7F2;font-family:Inter,sans-serif;font-size:14.5px;color:#2F362A;letter-spacing:normal;text-align:left;cursor:pointer;transition:border-color .25s" style-hover="border-color:#B3885D">
+                  <span>{{ f.vreme }}</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#B3885D" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+                </button>
+                <sc-if value="{{ vremeOpen }}" hint-placeholder-val="{{ false }}">
+                  <div onClick="{{ vremeZatvori }}" style="position:fixed;inset:0;z-index:190;background:{{ popBack }};backdrop-filter:{{ popBlur }}"></div>
+                  <div role="listbox" aria-label="Izbor vremena" style="position:{{ popPos }};z-index:200;top:{{ vreTop }};left:{{ vreLeft }};transform:{{ popTr }};width:{{ popW }};padding:16px;background:#FBF7F2;border:1px solid #E3D6C6;border-radius:18px;box-shadow:0 34px 70px -28px rgba(47,54,42,.42)">
+                    <p style="margin:0 0 12px;font-family:'Prata',Georgia,serif;font-size:15px;color:#2F362A;text-transform:none;letter-spacing:.02em">Izaberite vreme</p>
+                    <div style="display:grid;grid-template-columns:repeat({{ vremeCols }},1fr);gap:6px;max-height:{{ vremeMaxH }};overflow:auto;padding-right:2px" ref="{{ vremeGridRef }}">
+                      <sc-for list="{{ vremenaOpcije }}" as="v" hint-placeholder-count="24">
+                        <button type="button" onClick="{{ v.klik }}" style="padding:11px 4px;border:1px solid {{ v.border }};border-radius:10px;background:{{ v.bg }};color:{{ v.color }};font-family:Inter,sans-serif;font-size:13px;letter-spacing:normal;cursor:pointer;transition:all .2s" style-hover="border-color:#B3885D">{{ v.t }}</button>
+                      </sc-for>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+              <span style="font-size:12px;color:#B3885D;text-transform:none;letter-spacing:normal">{{ e.vreme }}</span>
+            </label>
+            <label style="display:flex;flex-direction:column;gap:6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6B7161;grid-column:span 2">Napomena
+              <textarea rows="3" value="{{ f.napomena }}" onChange="{{ onNapomena }}" placeholder="Sto uz prozor, kolica za bebu…" style="padding:12px 14px;border:1px solid #E6DACB;border-radius:10px;background:#FBF7F2;font-size:14.5px;color:#2F362A;resize:vertical;text-transform:none;letter-spacing:normal"></textarea>
+            </label>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px">
+            <button type="button" onClick="{{ posalji }}" style="padding:14px 28px;border:1px solid #47503D;border-radius:999px;background:#47503D;color:#F2EAE0;font-size:14px;cursor:pointer;transition:background .2s" style-hover="background:#2F362A">{{ dugmeTekst }}</button>
+            <span style="font-size:12.5px;color:#6B7161">Radno vreme: 08:00 – {{ zatvaranjeDanas }}</span>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ posaoOpen }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Zapošljavamo — konobar i šanker" style="position:fixed;z-index:140;right:clamp(14px,2vw,26px);bottom:clamp(14px,2vw,26px);left:clamp(14px,2vw,26px);top:clamp(14px,2vw,26px);display:flex;align-items:{{ posaoAlign }};justify-content:{{ posaoJust }};pointer-events:none">
+      <div style="pointer-events:auto;width:100%;max-width:328px;background:#FBF7F2;border:1px solid #E3D6C6;border-radius:16px;box-shadow:0 28px 60px -26px rgba(47,54,42,.68);padding:20px 20px 18px;animation:posaoUp .55s cubic-bezier(.22,1,.36,1) both">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px">
+          <p style="margin:0;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#B3885D;animation:eyebrowGlow 1s ease forwards">Pridruži se ekipi</p>
+          <button type="button" onClick="{{ closePosao }}" aria-label="Zatvori" style="flex:none;width:26px;height:26px;margin:-4px -4px 0 0;display:flex;align-items:center;justify-content:center;border:1px solid #E3D6C6;border-radius:50%;background:#F2EAE0;color:#6B7161;font-size:14px;line-height:1;cursor:pointer;transition:all .3s ease" style-hover="background:#2F362A;color:#F2EAE0;border-color:#2F362A">×</button>
+        </div>
+        <h2 style="margin:8px 0 0;font-family:'Prata',Georgia,serif;font-weight:400;font-size:23px;line-height:1.15;letter-spacing:-.01em">Tražite posao?</h2>
+        <p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#6B7161;text-wrap:pretty">Zapošljavamo <strong style="font-weight:600;color:#2F362A">konobara</strong> i <strong style="font-weight:600;color:#2F362A">šankera</strong>. Iskustvo nije neophodno, ali je poželjno.</p>
+
+        <div style="display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:11px 12px 11px 14px;background:#2F362A;color:#F2EAE0;border-radius:11px">
+          <div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+            <span style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(242,234,224,.55)">Info i prijave</span>
+            <a href="tel:+381623090988" style="font-family:'Prata',Georgia,serif;font-size:18px;line-height:1;color:#F2EAE0;transition:color .3s ease" style-hover="color:#C9A379">062 30 90 98</a>
+          </div>
+          <span style="flex:none;width:1px;height:28px;background:rgba(242,234,224,.18);margin-left:auto"></span>
+          <a href="{{ instagramUrl }}" target="_blank" rel="noopener" aria-label="Instagram" title="Pošalji DM na Instagramu" style="flex:none;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(242,234,224,.28);border-radius:50%;color:#F2EAE0;transition:all .3s ease" style-hover="background:#B3885D;border-color:#B3885D;color:#FBF7F2">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r="1"></circle></svg>
+          </a>
+        </div>
+        <div style="display:flex;gap:8px;margin:12px 0 0">
+          <a href="tel:+381623090988" style="flex:1;text-align:center;padding:11px 14px;background:#B3885D;color:#FBF7F2;border-radius:999px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:500;transition:background .3s ease" style-hover="background:#2F362A;color:#F2EAE0">Pozovi</a>
+          <button type="button" onClick="{{ closePosao }}" style="flex:none;padding:11px 16px;background:transparent;color:#6B7161;border:1px solid #E3D6C6;border-radius:999px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:all .3s ease" style-hover="border-color:#2F362A;color:#2F362A">Kasnije</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <footer style="background:#2F362A;color:#F2EAE0;margin-top:clamp(36px,4vw,64px)">
+    <div style="max-width:1280px;margin:0 auto;padding:28px 24px 0">
+    </div>
+    <div style="overflow:hidden;padding:0 1vw">
+      <div style="font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:25.5vw;line-height:.78;letter-spacing:.005em;text-align:center;color:#F2EAE0;white-space:nowrap;user-select:none">KUTAK</div>
+    </div>
+    <div style="max-width:1280px;margin:0 auto;padding:0 24px">
+      <div style="height:1px;background:rgba(242,234,224,.18)"></div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;gap:8px 28px;padding:12px 0 16px;font-size:12.5px;color:rgba(242,234,224,.6)">
+        <span>© 2026 KUTAK bistro &amp; bar. Sva prava zadržana.</span>
+        <a href="#top" style="color:rgba(242,234,224,.6)" style-hover="color:#C9A379">Politika privatnosti</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;adresa&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Ulica i broj&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Podaci o lokalu&quot;},&quot;ulica&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Ulica&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Podaci o lokalu&quot;},&quot;broj&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;00&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Podaci o lokalu&quot;},&quot;instagram&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;@kutakbistrobar&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Podaci o lokalu&quot;}}">
+const DANI = ["Nedelja","Ponedeljak","Utorak","Sreda","Četvrtak","Petak","Subota"];
+const MESECI = ["januar","februar","mart","april","maj","jun","jul","avgust","septembar","oktobar","novembar","decembar"];
+
+const MENI = [
+  {id:"dorucak", naziv:"Doručak", stavke:[
+    {naziv:"Jaja na oko sa kobasicom", cena:"590 rsd", opis:"3 jaja, feta, mix salata, čeri, senf, hleb"},
+    {naziv:"Jaja na oko sa slaninom", cena:"590 rsd", opis:"3 jaja, feta, mix salata, čeri, hleb"},
+    {naziv:"Jaja na oko sa grilovanim povrćem", cena:"590 rsd", opis:"3 jaja, feta, mix povrća, hleb"},
+    {naziv:"Kajgana sa slaninom", cena:"590 rsd", opis:"3 jaja, feta, mix salata, čeri, hleb"},
+    {naziv:"Omlet sa grilovanim povrćem", cena:"490 rsd", opis:"3 jaja, feta, mix povrća, ajvar, hleb"},
+    {naziv:"Punjene kvašenice (slane)", cena:"490 rsd", opis:"3x tost punjen slaninom i mocarelom, mix salata, čeri, ajvar"},
+    {naziv:"Granola", cena:"390 rsd", opis:"bobičasto voće, med, grčki jogurt"},
+    {naziv:"Sendvič sa pršutom", cena:"690 rsd", opis:"fokača, pršuta, rukola, paradajz, ranč sos, kajmak"},
+    {naziv:"Philly cheesesteak", cena:"690 rsd", opis:"fokača, junetina, ranč sos, paprika, karamelizovan luk, gauda, BBQ sos"},
+    {naziv:"Sendvič sa grilovanom piletinom", cena:"590 rsd", opis:"fokača, pileći file, iceberg, paradajz, gauda, cezar sos"},
+    {naziv:"Bistro mortadela sendvič", cena:"490 rsd", opis:"fokača, mortadela, ranč sos, paradajz, zeleni mix"},
+    {naziv:"Sendvič sa grilovanim povrćem", cena:"490 rsd", opis:"fokača, humus, paprika, mix povrća, paradajz, soja sos"}
+  ]},
+  {id:"predjela", naziv:"Predjela", stavke:[
+    {naziv:"Bruskete sa pršutom", cena:"490 rsd", opis:"baget, pršuta, pesto, rukola, čeri, grana padano"},
+    {naziv:"Bruskete sa grilovanim povrćem", cena:"490 rsd", opis:"baget, tikvice, paprika, čeri, feta, grana padano"},
+    {naziv:"Supa ili čorba dana", cena:"390 rsd", opis:""}
+  ]},
+  {id:"obrok-salate", naziv:"Obrok salate", stavke:[
+    {naziv:"Cezar salata", cena:"890 rsd", opis:"pileći file, slanina, iceberg, paradajz, grana padano, cezar sos, krutoni"},
+    {naziv:"Grčka salata", cena:"790 rsd", opis:"paradajz, krastavac, paprika, masline, crveni luk, feta, origano"},
+    {naziv:"Tuna salata", cena:"790 rsd", opis:"tuna komadi, iceberg, šećerac, crveni luk, masline, hleb"}
+  ]},
+  {id:"glavna-jela", naziv:"Glavna jela", stavke:[
+    {naziv:"KUTAK ramstek u maslinovom ulju sa aćeto balzamikom", cena:"1.990 rsd", opis:"juneći ramstek preliven maslinovim uljem, aćeto balzamikom i lističima sira grana padano, serviran sa hrskavim wedges krompirom"},
+    {naziv:"Pileći susam štapići", cena:"890 rsd", opis:"file pohovan u susamu, Fry 'N' Dip krompir, sweet chilly majonez"},
+    {naziv:"Dimljeni batak", cena:"990 rsd", opis:"dimljeni pileći batak, hrskavi wedges krompir, ranč sos"},
+    {naziv:"Pileći file u sosu od parmezana ili gorgonzole", cena:"890 rsd", opis:"grilovan file preliven sosom, pomfrit"},
+    {naziv:"Sweet chili piletina", cena:"790 rsd", opis:"pileći file sa grilovanim povrćem, domaći sweet chili sos"},
+    {naziv:"Ćevapi u kajmaku", cena:"990 rsd", opis:"ćevapi u sosu od kajmaka, luk, tucana paprika, wedges, sarajevski somun"},
+    {naziv:"Gurmanska pljeskavica", cena:"1.090 rsd", opis:"pljeskavica na somunu prelivena kajmakom, wedges, luk, tucana paprika"},
+    {naziv:"Sporo pečena svinjska rebra", cena:"1.490 rsd", opis:"rebra sa Fry 'N' Dip krompirom, BBQ sos, coleslaw salata"},
+    {naziv:"Grilovani losos", cena:"1.290 rsd", opis:"grilovan losos, grilovan mix povrća, mix salata"}
+  ]},
+  {id:"paste", naziv:"Paste", stavke:[
+    {naziv:"Carbonara", cena:"890 rsd", opis:"tagliatelle, guanciale slanina, žumance, grana padano"},
+    {naziv:"Bologneze", cena:"890 rsd", opis:"tagliatelle, bolonjeze sos, grana padano"},
+    {naziv:"Bela verde", cena:"890 rsd", opis:"tagliatelle, baby spanać, bademi, grana padano"},
+    {naziv:"Pesto piletina", cena:"790 rsd", opis:"tagliatelle, pileći file, pesto, mocarela"}
+  ]},
+  {id:"street-food", naziv:"Street food", stavke:[
+    {naziv:"Smash burger", cena:"890 rsd", opis:"buns, 2x mlevena junetina, burger sos, čedar, BBQ sos, crni luk, iceberg, pomfrit"},
+    {naziv:"Cheeseburger", cena:"890 rsd", opis:"buns, mlevena junetina, burger sos, čedar, BBQ sos, kiseli krastavci, paradajz, iceberg, pomfrit"},
+    {naziv:"Spicy burger", cena:"990 rsd", opis:"buns, mlevena junetina, chili sos, čedar, burger sos, BBQ sos, iceberg, karamelizovani luk, pomfrit"},
+    {naziv:"KUTAK burger", cena:"1.290 rsd", opis:"buns, mlevena junetina, burger sos, iceberg, čedar, BBQ sos, karamelizovani luk, slanina, crni luk, onion ring, Fry 'N' Dip"},
+    {naziv:"Pileći burger", cena:"890 rsd", opis:"buns, pohovana piletina, pohovani sir, sweet chili sos, coleslaw salata, Fry 'N' Dip"},
+    {naziv:"Vege burger", cena:"1.190 rsd", opis:"buns, vege pljeskavica, tofu, humus, iceberg, paradajz, pomfrit"},
+    {naziv:"Domaća pikant roštiljska kobasica", cena:"990 rsd", opis:"kobasica, wedges, senf, kečap, luk"},
+    {naziv:"Kobasica sa sirom", cena:"990 rsd", opis:"kobasica sa sirom, pire krompir sa slaninom, BBQ sos, senf, luk"},
+    {naziv:"Cepkana svinjetina — pulled pork", cena:"890 rsd", opis:"fokača, cepkana svinjetina, gauda, kiseli krastavci, BBQ sos, ranč sos, coleslaw salata"}
+  ]},
+  {id:"deciji-meni", naziv:"Dečiji meni", stavke:[
+    {naziv:"Ćevapi", cena:"690 rsd", opis:"5 ćevapa, pomfrit, kečap"},
+    {naziv:"Pileći susam štapići", cena:"590 rsd", opis:"file pohovan u susamu, Fry 'N' Dip krompir, kečap"}
+  ]},
+  {id:"prilozi", naziv:"Prilozi", stavke:[
+    {naziv:"Fry 'N' Dip 200g", cena:"240 rsd", opis:""},
+    {naziv:"Wedges 200g", cena:"240 rsd", opis:""},
+    {naziv:"Onion rings 200g", cena:"290 rsd", opis:""},
+    {naziv:"Urnebes 50g", cena:"190 rsd", opis:""},
+    {naziv:"Mladi kajmak 50g", cena:"190 rsd", opis:""},
+    {naziv:"Ranč sos 50ml", cena:"190 rsd", opis:""},
+    {naziv:"BBQ sos 50ml", cena:"190 rsd", opis:""}
+  ]},
+  {id:"prilog-salate", naziv:"Prilog salate", stavke:[
+    {naziv:"Šopska salata", cena:"290 rsd", opis:"paradajz, krastavac, crni luk, feta"},
+    {naziv:"Srpska salata", cena:"240 rsd", opis:"paradajz, krastavac, crni luk, paprika"},
+    {naziv:"Moravska salata", cena:"290 rsd", opis:"paradajz, pečena ljuta i slatka paprika, beli luk, peršun"},
+    {naziv:"Pečena slatka paprika", cena:"240 rsd", opis:"paprika, beli luk"},
+    {naziv:"Pečena ljuta paprika", cena:"190 rsd", opis:"ljuta paprika, beli luk"},
+    {naziv:"Coleslaw salata", cena:"240 rsd", opis:"kupus beli i ljubičasti, šargarepa, senf dresing"}
+  ]},
+  {id:"hleb", naziv:"Hleb i peciva", stavke:[
+    {naziv:"Sarajevski somun", cena:"140 rsd", opis:""},
+    {naziv:"Domaća fokača", cena:"140 rsd", opis:""}
+  ]},
+  {id:"dezerti", naziv:"Dezerti", stavke:[
+    {naziv:"Affogato classic", cena:"390 rsd", opis:"sladoled od vanile preliven espresso kafom, mrvice keksa"},
+    {naziv:"Vafl sa bobičastim voćem", cena:"590 rsd", opis:"domaći vafl sa nutelom, bobičasto voće, med, šlag"},
+    {naziv:"Lava kolač", cena:"490 rsd", opis:""}
+  ]}
+];
+
+const KRATKO = {
+  "dorucak":"Doručak", "predjela":"Predjela", "obrok-salate":"Obrok salate", "glavna-jela":"Glavna jela",
+  "paste":"Paste", "street-food":"Street food", "deciji-meni":"Dečiji", "prilozi":"Prilozi",
+  "prilog-salate":"Salate", "hleb":"Hleb", "dezerti":"Dezerti"
+};
+
+class Component extends DCLogic {
+  state = {
+    page: "home", menuOpen: false, formOpen: false, mapa: false, sent: false, sending: false,
+    posaoOpen: false, posaoZatvoren: false,
+    wide: typeof window !== "undefined" ? window.innerWidth >= 860 : true,
+    aktivnaKat: MENI[0].id,
+    railWide: typeof window !== "undefined" ? window.innerWidth >= 620 : true,
+    f: {ime:"", telefon:"", osobe:"2", datum:"", vreme:"20:00", napomena:""},
+    e: {}
+  };
+
+  componentDidMount() {
+    this.io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add("in"); en.target.setAttribute("data-shown", "1"); this.io.unobserve(en.target); }
+      });
+    }, {rootMargin: "0px 0px -8% 0px", threshold: 0.05});
+    this.observe();
+    this.onKey = (ev) => {
+      if (ev.key === "Escape") this.setState({menuOpen:false, formOpen:false, posaoOpen:false, posaoZatvoren: this.state.posaoOpen ? true : this.state.posaoZatvoren});
+    };
+    document.addEventListener("keydown", this.onKey);
+    this.onResize = () => {
+      const wide = window.innerWidth >= 860;
+      const railWide = window.innerWidth >= 620;
+      if (wide !== this.state.wide || railWide !== this.state.railWide) this.setState({wide, railWide});
+    };
+    window.addEventListener("resize", this.onResize);
+    this.onResize();
+    this.tik = setInterval(() => this.forceUpdate(), 60000);
+    this.mera = () => {
+      this.raf = 0;
+      const y = Math.max(window.scrollY || 0, document.body.scrollTop || 0, (document.scrollingElement || {}).scrollTop || 0);
+      const sc = y > 24;
+      let sek = "home";
+      if (this.state.page === "home") {
+        const mid = window.innerHeight * 0.35;
+        for (const k of ["o-nama", "desavanja"]) {
+          const el = document.getElementById(k + "-sekcija");
+          if (!el) continue;
+          const r = el.getBoundingClientRect();
+          if (r.top <= mid && r.bottom > mid) sek = k;
+        }
+      }
+      if (sc !== this.state.scrolled || sek !== this.state.homeSek) this.setState({scrolled: sc, homeSek: sek});
+      if (!this.state.posaoOpen && !this.state.posaoZatvoren) {
+        const doc = document.documentElement;
+        const max = Math.max(doc.scrollHeight, document.body.scrollHeight) - window.innerHeight;
+        if (max > 200 && y / max >= 0.5) this.setState({posaoOpen: true});
+      }
+    };
+    this.onScroll = () => { if (!this.raf) this.raf = requestAnimationFrame(this.mera); };
+    window.addEventListener("scroll", this.onScroll, {capture: true, passive: true});
+    this.mera();
+  }
+  componentDidUpdate() {
+    this.observe();
+    if (this._page !== this.state.page) { this._page = this.state.page; this.spy(); }
+    if (this._kat !== this.state.aktivnaKat) { this._kat = this.state.aktivnaKat; this.centrirajPill(); }
+  }
+
+  centrirajPill() {
+    const rail = this.rail;
+    if (!rail || rail.scrollWidth <= rail.clientWidth) return;
+    const i = MENI.findIndex((k) => k.id === this.state.aktivnaKat);
+    const pill = rail.children[i];
+    if (!pill) return;
+    rail.scrollTo({left: pill.offsetLeft - (rail.clientWidth - pill.offsetWidth) / 2, behavior: "smooth"});
+  }
+
+  skrolNa(delta) {
+    this.scrollers().forEach((s) => {
+      const cur = s === window ? window.scrollY : s.scrollTop;
+      const top = Math.max(0, cur + delta);
+      try { s.scrollTo({top, behavior: "smooth"}); } catch (err) { if (s !== window) s.scrollTop = top; }
+    });
+  }
+
+  skoci(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    this.setState({aktivnaKat: id});
+    this.skrolNa(el.getBoundingClientRect().top - 150);
+  }
+
+  spy() {
+    if (this.spyIo) { this.spyIo.disconnect(); this.spyIo = null; }
+    if (this.state.page !== "meni") return;
+    this.spyIo = new IntersectionObserver((entries) => {
+      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (vis.length) this.setState({aktivnaKat: vis[0].target.id});
+    }, {rootMargin: "-160px 0px -60% 0px", threshold: 0});
+    MENI.forEach((k) => { const el = document.getElementById(k.id); if (el) this.spyIo.observe(el); });
+  }
+  componentWillUnmount() { clearInterval(this.tik); cancelAnimationFrame(this.raf); window.removeEventListener("scroll", this.onScroll, {capture: true}); document.removeEventListener("keydown", this.onKey); window.removeEventListener("resize", this.onResize); if (this.io) this.io.disconnect(); if (this.spyIo) this.spyIo.disconnect(); }
+
+  observe() {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelectorAll("[data-reveal]").forEach((el, i) => {
+      if (el.dataset.obs) return;
+      el.dataset.obs = "1";
+      if (reduce) { el.classList.add("in"); el.setAttribute("data-shown", "1"); return; }
+      el.style.transitionDelay = (i % 5) * 80 + "ms";
+      this.io.observe(el);
+    });
+  }
+
+  scrollers() {
+    const list = [window, document.scrollingElement, document.documentElement, document.body];
+    let el = document.querySelector("[data-reveal]");
+    while (el) {
+      const s = getComputedStyle(el);
+      if (/(auto|scroll)/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 4) list.push(el);
+      el = el.parentElement;
+    }
+    return list.filter(Boolean);
+  }
+
+  toTop(smooth) {
+    this.scrollers().forEach((s) => {
+      try { s.scrollTo({top: 0, behavior: smooth ? "smooth" : "auto"}); } catch (err) { s.scrollTop = 0; }
+    });
+  }
+
+  go(page, anchor) {
+    const same = this.state.page === page;
+    this.setState({page, menuOpen: false}, () => {
+      requestAnimationFrame(() => {
+        if (anchor) {
+          const el = document.getElementById(anchor);
+          if (el) { this.skrolNa(el.getBoundingClientRect().top - 96); return; }
+        }
+        this.toTop(same);
+      });
+    });
+  }
+
+  now() {
+    const s = new Date().toLocaleString("en-US", {timeZone:"Europe/Belgrade", hour12:false});
+    return new Date(s);
+  }
+
+  radnoVremeRows() {
+    const d = this.now().getDay();
+    const rows = [
+      {dan:"Ponedeljak – četvrtak", sat:"08:00 – 23:00", dani:[1,2,3,4]},
+      {dan:"Petak – subota", sat:"08:00 – 00:00", dani:[5,6]},
+      {dan:"Nedelja", sat:"08:00 – 23:00", dani:[0]}
+    ];
+    return rows.map((r) => {
+      const danas = r.dani.indexOf(d) > -1;
+      return {dan:r.dan, sat:r.sat, tezina: danas ? 500 : 400, boja: danas ? "#2F362A" : "#6B7161", tacka: danas ? "#B3885D" : "transparent"};
+    });
+  }
+
+  zatvaranje(day) { return (day === 5 || day === 6) ? 24 : 23; }
+
+  status() {
+    const n = this.now();
+    const h = n.getHours() + n.getMinutes() / 60;
+    const close = this.zatvaranje(n.getDay());
+    if (h >= 8 && h < close) {
+      const t = close === 24 ? "00:00" : "23:00";
+      return {text: "Otvoreno · zatvara u " + t, boja: "#B3885D"};
+    }
+    return {text: "Zatvoreno · otvara u 08:00", boja: "#6B7161"};
+  }
+
+  dogadjajiList(count) {
+    const n = this.now();
+    const out = [];
+    const nazivi = ["Akustično veče u KUTKU", "Akustika: gitara i glas", "Akustično veče — duo"];
+    let d = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    while (out.length < count) {
+      d = new Date(d.getTime() + 86400000);
+      const day = d.getDay();
+      if (day !== 5 && day !== 6) continue;
+      out.push({
+        dan: DANI[day],
+        broj: String(d.getDate()),
+        mesec: MESECI[d.getMonth()].slice(0, 3) + ".",
+        vreme: "21:00",
+        prvi: out.length === 0,
+        datum: DANI[day].toLowerCase() + ", " + d.getDate() + ". " + MESECI[d.getMonth()],
+        naziv: nazivi[out.length % nazivi.length],
+        opis: "Živa muzika od 21 sat. Ulaz slobodan, rezervacija poželjna.",
+        slika: "akustika-0" + (out.length + 1) + ".jpg"
+      });
+    }
+    return out;
+  }
+
+  vremena() {
+    const out = [];
+    for (let h = 8; h <= 22; h++) { out.push((h < 10 ? "0" : "") + h + ":00"); out.push((h < 10 ? "0" : "") + h + ":30"); }
+    return out;
+  }
+
+  set(k) { return (ev) => { const v = ev.target.value; this.setState((s) => ({f: Object.assign({}, s.f, {[k]: v})})); }; }
+
+  posalji = () => {
+    const f = this.state.f, e = {};
+    if (!f.ime.trim() || f.ime.trim().length < 2) e.ime = "Unesite ime i prezime.";
+    if (!/^[0-9+\s\-()]{6,}$/.test(f.telefon.trim())) e.telefon = "Unesite ispravan broj telefona.";
+    const o = parseInt(f.osobe, 10);
+    if (!o || o < 1 || o > 20) e.osobe = "Od 1 do 20 osoba.";
+    if (!f.datum) e.datum = "Izaberite datum.";
+    if (f.datum) {
+      const dan = new Date(f.datum + "T12:00:00").getDay();
+      const close = this.zatvaranje(dan);
+      const h = parseInt((f.vreme || "0").split(":")[0], 10);
+      if (h < 8 || h >= close) e.vreme = "Tog dana radimo 08:00 – " + (close === 24 ? "00:00" : "23:00") + ".";
+    }
+    this.setState({e});
+    if (Object.keys(e).length) return;
+    this.setState({sending: true});
+    // NAPOMENA: nema definisanog endpointa za slanje — fallback je mailto.
+    setTimeout(() => {
+      const body = ["Ime: " + f.ime, "Telefon: " + f.telefon, "Osoba: " + f.osobe, "Datum: " + f.datum, "Vreme: " + f.vreme, "Napomena: " + f.napomena].join("\n");
+      window.location.href = "mailto:rezervacije@kutak.rs?subject=" + encodeURIComponent("Rezervacija — KUTAK") + "&body=" + encodeURIComponent(body);
+      this.setState({sending: false, sent: true});
+    }, 600);
+  };
+
+  statusPad() {
+    if (typeof window === "undefined" || this.state.wide) return "0px";
+    let inFrame = false;
+    try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+    return inFrame ? "50px" : "0px";
+  }
+  anchorFor(el, panelH) {
+    const r = el.getBoundingClientRect();
+    const w = 320, gap = 8, m = 12;
+    let top = r.bottom + gap;
+    if (top + panelH > window.innerHeight - m) top = Math.max(m, r.top - gap - panelH);
+    let left = r.left;
+    if (left + w > window.innerWidth - m) left = Math.max(m, window.innerWidth - m - w);
+    return {top: Math.round(top), left: Math.round(left)};
+  }
+  kalVals() {
+    const f = this.state.f;
+    const pad = (n) => (n < 10 ? "0" + n : "" + n);
+    const iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+    const today = new Date(); today.setHours(12, 0, 0, 0);
+    const base = f.datum ? new Date(f.datum + "T12:00:00") : today;
+    const cur = this.state.kalMesec != null ? new Date(this.state.kalMesec + "-01T12:00:00") : new Date(base.getFullYear(), base.getMonth(), 1, 12);
+    const first = new Date(cur.getFullYear(), cur.getMonth(), 1, 12);
+    const offset = (first.getDay() + 6) % 7;
+    const start = new Date(first); start.setDate(1 - offset);
+    const cells = [];
+    for (let i = 0; i < 42; i++) {
+      const d = new Date(start); d.setDate(start.getDate() + i);
+      const key = iso(d);
+      const inMonth = d.getMonth() === cur.getMonth();
+      const past = d < today;
+      const sel = f.datum === key;
+      const isToday = iso(today) === key;
+      cells.push({
+        dan: d.getDate(),
+        disabled: past,
+        cursor: past ? "not-allowed" : "pointer",
+        bg: sel ? "#47503D" : (isToday ? "#F2EAE0" : "transparent"),
+        border: sel ? "#47503D" : (isToday ? "#D8C6AE" : "transparent"),
+        color: sel ? "#F6F0E7" : (past || !inMonth ? "rgba(107,113,97,.42)" : "#2F362A"),
+        klik: past ? (ev) => ev.preventDefault() : (ev) => {
+          ev.preventDefault();
+          this.setState({f: Object.assign({}, this.state.f, {datum: key}), kalOpen: false, kalMesec: null});
+        }
+      });
+    }
+    const mesecIso = cur.getFullYear() + "-" + pad(cur.getMonth() + 1);
+    return {
+      kalOpen: !!this.state.kalOpen,
+      kalNaslov: MESECI[cur.getMonth()].charAt(0).toUpperCase() + MESECI[cur.getMonth()].slice(1) + " " + cur.getFullYear(),
+      kalDani: ["Po", "Ut", "Sr", "Če", "Pe", "Su", "Ne"],
+      kalCelije: cells,
+      datumLabel: f.datum
+        ? new Date(f.datum + "T12:00:00").getDate() + ". " + MESECI[new Date(f.datum + "T12:00:00").getMonth()] + " " + new Date(f.datum + "T12:00:00").getFullYear() + "."
+        : "Izaberite datum",
+      datumColor: f.datum ? "#2F362A" : "#9AA08F",
+      toggleKal: (ev) => { ev.preventDefault(); const open = !this.state.kalOpen; this.setState({kalOpen: open, kalMesec: open ? mesecIso : null, kalAnchor: open ? this.anchorFor(ev.currentTarget, 420) : null}); },
+      kalPrev: (ev) => { ev.preventDefault(); const p = new Date(cur.getFullYear(), cur.getMonth() - 1, 1, 12); this.setState({kalMesec: p.getFullYear() + "-" + pad(p.getMonth() + 1)}); },
+      kalNext: (ev) => { ev.preventDefault(); const n = new Date(cur.getFullYear(), cur.getMonth() + 1, 1, 12); this.setState({kalMesec: n.getFullYear() + "-" + pad(n.getMonth() + 1)}); },
+      kalObrisi: (ev) => { ev.preventDefault(); this.setState({f: Object.assign({}, this.state.f, {datum: ""}), kalOpen: false, kalMesec: null}); },
+      vremeOpen: !!this.state.vremeOpen,
+      toggleVreme: (ev) => { ev.preventDefault(); const open = !this.state.vremeOpen; this.setState({vremeOpen: open, vreAnchor: open ? this.anchorFor(ev.currentTarget, 372) : null}); },
+      vremeGridRef: (el) => { this.vremeGrid = el; if (el) { const sel = el.querySelector('button[style*="rgb(71, 80, 61)"]') || null; if (sel) el.scrollTop = Math.max(0, sel.offsetTop - el.clientHeight / 2 + sel.offsetHeight / 2); } },
+      vremeZatvori: (ev) => { ev.preventDefault(); this.setState({vremeOpen: false}); },
+      vremenaOpcije: this.vremena().map((t) => ({
+        t: t,
+        bg: this.state.f.vreme === t ? "#47503D" : "transparent",
+        border: this.state.f.vreme === t ? "#47503D" : "#E6DACB",
+        color: this.state.f.vreme === t ? "#F6F0E7" : "#2F362A",
+        klik: (ev) => { ev.preventDefault(); this.setState({f: Object.assign({}, this.state.f, {vreme: t}), vremeOpen: false}); }
+      })),
+      popPos: "fixed",
+      kalTop: this.state.railWide ? (this.state.kalAnchor ? this.state.kalAnchor.top + "px" : "50%") : "50%",
+      kalLeft: this.state.railWide ? (this.state.kalAnchor ? this.state.kalAnchor.left + "px" : "50%") : "50%",
+      vreTop: this.state.railWide ? (this.state.vreAnchor ? this.state.vreAnchor.top + "px" : "50%") : "50%",
+      vreLeft: this.state.railWide ? (this.state.vreAnchor ? this.state.vreAnchor.left + "px" : "50%") : "50%",
+      popTr: this.state.railWide ? "none" : "translate(-50%,-50%)",
+      popW: this.state.railWide ? "320px" : "min(340px,calc(100vw - 32px))",
+      popBack: this.state.railWide ? "transparent" : "rgba(29,34,26,.42)",
+      popBlur: this.state.railWide ? "none" : "blur(2px)",
+      vremeCols: this.state.railWide ? 4 : 4,
+      vremeMaxH: this.state.railWide ? "296px" : "min(52vh,320px)",
+      kalZatvori: (ev) => { ev.preventDefault(); this.setState({kalOpen: false, kalMesec: null}); },
+      kalDanas: (ev) => { ev.preventDefault(); this.setState({f: Object.assign({}, this.state.f, {datum: iso(today)}), kalOpen: false, kalMesec: null}); }
+    };
+  }
+  renderVals() {
+    const st = this.status();
+    const n = this.now();
+    const p = this.state.page;
+    const sc = this.state.scrolled;
+    const cur = p === "home" ? (this.state.homeSek || "home") : p;
+    const akt = (x) => cur === x ? (sc ? "#2F362A" : "#F2EAE0") : (sc ? "rgba(242,234,224,.62)" : "#6B7161");
+    const bg = (x) => cur === x ? (sc ? "#F2EAE0" : "#47503D") : "transparent";
+    const overPhoto = !this.state.railWide && this.state.page === "home" && !sc;
+    return {
+      navH: "70px",
+      navHm: "62px",
+      logoSize: sc ? "20px" : "23px",
+      navShadow: sc ? "0 12px 34px -20px rgba(47,54,42,.75)" : "none",
+      navBg: sc ? "#2F362A" : "transparent",
+      navBlur: sc ? "blur(14px)" : "none",
+      navTxt: sc ? "#F2EAE0" : (overPhoto ? "#F6F0E7" : "#2F362A"),
+      navMuted: sc ? "rgba(242,234,224,.62)" : "#6B7161",
+      navMark: sc ? "#C9A379" : "#B3885D",
+      navGroupBg: sc ? "rgba(242,234,224,.07)" : "transparent",
+      navBorder: sc ? "rgba(242,234,224,.32)" : (overPhoto ? "rgba(246,240,231,.5)" : "#E6DACB"),
+      navGhostBg: sc ? "rgba(242,234,224,.06)" : "transparent",
+      ctaBg: sc ? "#F2EAE0" : "#47503D",
+      ctaTxt: sc ? "#2F362A" : "#F2EAE0",
+      cHome: akt("home"), bHome: bg("home"),
+      cON: akt("o-nama"), bON: bg("o-nama"),
+      cMeni: akt("meni"), bMeni: bg("meni"),
+      cDes: akt("desavanja"), bDes: bg("desavanja"),
+      cKon: akt("kontakt"), bKon: bg("kontakt"),
+      isDesktop: this.state.wide,
+      isMobileNav: !this.state.wide,
+      posaoJust: this.state.wide ? "flex-end" : "center",
+      posaoAlign: "flex-end",
+      statsCols: this.state.railWide ? "repeat(auto-fit,minmax(120px,1fr))" : "1fr",
+      statusPad: this.statusPad(),
+      heroTextMax: this.state.railWide ? "min(620px,58%)" : "100%",
+      heroH1: this.state.railWide ? "clamp(38px,5.4vw,76px)" : "46px",
+      heroImgFade: "1",
+      heroImgW: this.state.railWide ? "min(60vw,780px)" : "100%",
+      heroImgMask: this.state.railWide
+        ? "linear-gradient(to left,#000 0,#000 52%,rgba(0,0,0,.55) 74%,transparent 97%),linear-gradient(to bottom,transparent 0,#000 14%,#000 82%,transparent 100%)"
+        : "linear-gradient(to bottom,#000 0,#000 100%)",
+      heroScrim: this.state.railWide ? "none" : "linear-gradient(to bottom,rgba(29,34,26,.5) 0,rgba(29,34,26,.14) 24%,rgba(29,34,26,.5) 52%,rgba(29,34,26,.9) 78%,#1D221A 100%)",
+      heroAlign: this.state.railWide ? "center" : "flex-end",
+      heroPad: this.state.railWide ? "clamp(60px,7vw,90px) clamp(24px,4vw,56px)" : "0 24px 54px",
+      heroBtnFlex: this.state.railWide ? "0 1 auto" : "1 1 0",
+      heroMinH: this.state.railWide ? "clamp(560px,84vh,820px)" : "100svh",
+      headerPos: this.state.railWide ? "sticky" : (this.state.page === "home" ? "fixed" : "sticky"),
+      heroImgPos: this.state.railWide ? "38% 46%" : "48% 26%",
+      heroGlow: this.state.railWide ? "1" : "0",
+      heroBtn1Label: this.state.railWide ? "Rezerviši sto" : "Rezerviši",
+      heroBtn2Label: this.state.railWide ? "Pogledaj meni" : "Meni",
+      heroTitleColor: this.state.railWide ? "#2F362A" : "#F6F0E7",
+      heroBodyColor: this.state.railWide ? "#6B7161" : "rgba(246,240,231,.8)",
+      heroBtnBg: this.state.railWide ? "#47503D" : "#F2EAE0",
+      heroBtnTxt: this.state.railWide ? "#F2EAE0" : "#2F362A",
+      heroBtnBorder: this.state.railWide ? "#47503D" : "#F2EAE0",
+      heroBtn2Txt: this.state.railWide ? "#47503D" : "#F2EAE0",
+      heroBtn2Border: this.state.railWide ? "#47503D" : "rgba(242,234,224,.5)",
+      heroEyebrow: this.state.railWide ? "#B3885D" : "#D9AE7E",
+      menuPadTop: (parseInt(this.statusPad()) + 22) + "px",
+      ulica: this.props.ulica ?? "Ulica",
+      broj: this.props.broj ?? "00",
+      mapsLink: "https://www.google.com/maps/search/?api=1&query=45.3794068,20.3926318",
+      mapsUputstva: "https://www.google.com/maps/dir/?api=1&destination=45.3794068,20.3926318",
+      wide: this.state.railWide,
+      narrow: !this.state.railWide,
+      railRef: (el) => { this.rail = el; },
+      isHome: this.state.page === "home",
+      isMeni: this.state.page === "meni",
+      isDesavanja: this.state.page === "desavanja",
+      isKontakt: this.state.page === "kontakt",
+      menuOpen: this.state.menuOpen,
+      formOpen: this.state.formOpen,
+      formPoslato: this.state.sent,
+      formAktivna: !this.state.sent,
+      dugmeTekst: this.state.sending ? "Šalje se…" : "Pošalji zahtev",
+      mapaOtvorena: this.state.mapa,
+      mapaZatvorena: !this.state.mapa,
+      otvoriMapu: () => this.setState({mapa: true}),
+      openMenu: () => this.setState({menuOpen: true}),
+      closeMenu: () => this.setState({menuOpen: false}),
+      openForm: () => this.setState({formOpen: true, sent: false, e: {}}),
+      closeForm: () => this.setState({formOpen: false}),
+      posaoOpen: this.state.posaoOpen,
+      closePosao: () => this.setState({posaoOpen: false, posaoZatvoren: true}),
+      stopClick: (ev) => ev.stopPropagation(),
+      navHome: (ev) => { ev.preventDefault(); this.setState({page:"home", menuOpen:false}, () => this.toTop(true)); },
+      navMeni: (ev) => { ev.preventDefault(); this.go("meni"); },
+      navDesavanja: (ev) => { ev.preventDefault(); this.go("desavanja"); },
+      navKontakt: (ev) => { ev.preventDefault(); this.go("kontakt"); },
+      navONama: (ev) => { ev.preventDefault(); this.go("home", "o-nama-sekcija"); },
+      navRezervacija: (ev) => { ev.preventDefault(); this.setState({menuOpen:false, formOpen:true}); },
+      adresa: this.props.adresa || "Ulica i broj",
+      instagram: this.props.instagram || "@kutakbistrobar",
+      instagramUrl: "https://www.instagram.com/" + (this.props.instagram || "@kutakbistrobar").replace("@",""),
+      status: st.text,
+      statusBoja: st.boja,
+      radnoVreme: this.radnoVremeRows(),
+      zatvaranjeDanas: this.zatvaranje(n.getDay()) === 24 ? "00:00" : "23:00",
+      meni: MENI,
+      kategorijeNav: MENI.map((k) => {
+        const akt = this.state.aktivnaKat === k.id;
+        return {
+          naziv: k.naziv, kratko: KRATKO[k.id] || k.naziv, href: "#" + k.id,
+          boja: akt ? "#F2EAE0" : "#6B7161",
+          pozadina: akt ? "#47503D" : "transparent",
+          pozadinaM: akt ? "#47503D" : "#FBF7F2",
+          klik: (ev) => { ev.preventDefault(); this.skoci(k.id); }
+        };
+      }),
+      istaknuto: [
+        {slika:"menu-kutak-burger.jpg", bg:"url(images/kutak-burger.png)", imaSliku:true, bezSlike:false, naziv:"KUTAK burger", cena:"1.290 rsd", opis:"Junetina, čedar, slanina, karamelizovani luk."},
+        {slika:"menu-ramstek.jpg", bg:"url(images/kutak-ramstek.png)", imaSliku:true, bezSlike:false, naziv:"KUTAK ramstek", cena:"1.990 rsd", opis:"Maslinovo ulje, aćeto balzamiko, grana padano."},
+        {slika:"menu-carbonara.jpg", bg:"url(images/carbonara.png)", imaSliku:true, bezSlike:false, naziv:"Carbonara", cena:"890 rsd", opis:"Tagliatelle, guanciale, žumance, grana padano."}
+      ],
+      galerija: ["atmosfera-01.jpg","atmosfera-02.jpg","atmosfera-03.jpg","atmosfera-04.jpg","atmosfera-05.jpg","atmosfera-06.jpg","atmosfera-01.jpg","atmosfera-02.jpg","atmosfera-03.jpg","atmosfera-04.jpg","atmosfera-05.jpg","atmosfera-06.jpg"],
+      dogadjaji: this.dogadjajiList(3),
+      sviDogadjaji: this.dogadjajiList(6),
+      vremena: this.vremena(),
+      f: this.state.f,
+      e: this.state.e,
+      onIme: this.set("ime"), onTelefon: this.set("telefon"), onOsobe: this.set("osobe"),
+      onDatum: this.set("datum"), onVreme: this.set("vreme"), onNapomena: this.set("napomena"),
+      posalji: this.posalji,
+      ...this.kalVals()
+    };
+  }
+}
+
+</script>
+</body>
+</html>
